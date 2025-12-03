@@ -261,7 +261,7 @@ def safe_year_slider(df: pd.DataFrame, label: str) -> Optional[int]:
 
     if len(anos) == 1:
         ano_unico = int(anos[0])
-        st.caption(f"🕒 Dados disponíveis apenas para {ano_unico}.")
+        st.caption(f" Dados disponíveis apenas para {ano_unico}.")
         return ano_unico
 
     ano = st.slider(
@@ -312,7 +312,9 @@ def plot_line(
 
 
 # ============================================================================
-# CARREGAMENTO DOS DADOS
+# CARREGApython -m streamlit --version
+
+
 # ============================================================================
 
 
@@ -378,7 +380,7 @@ st.markdown(
 
 st.sidebar.markdown(
     """
-    <div class="sidebar-title">🎛️ Navegação</div>
+    <div class="sidebar-title"> Navegação</div>
     <div class="sidebar-subtitle">
         Escolha qual parte da história você quer olhar primeiro.
     </div>
@@ -414,7 +416,7 @@ st.sidebar.markdown(
 st.sidebar.markdown(
     """
     <div class="sidebar-footer">
-        Python + Streamlit, direto da planilha.<br>
+        Python + Streamlit<br>
         <b>Matheus Coelho</b> &amp; <b>Arthur Dias</b><br>
         Modelagem Estatística — 2025.
     </div>
@@ -429,7 +431,7 @@ st.sidebar.markdown(
 
 
 def page_overview() -> None:
-    agro_section_title("Resumo rápido do cenário", emoji="📌", badge="BRASIL COMO PRODUTOR E IMPORTADOR")
+    agro_section_title("Resumo rápido do cenário", badge="BRASIL COMO PRODUTOR E IMPORTADOR")
 
     col1, col2, col3, col4 = st.columns(4)
 
@@ -442,7 +444,7 @@ def page_overview() -> None:
             periodo = linha.get("periodo", "")
             valor_str = format_percent(part, decimals=0)
             foot = f"Participação do diesel da {origem} nas importações ({periodo})."
-            agro_kpi_card("Dependência de diesel importado", valor_str, "🛢️", foot)
+            agro_kpi_card("Dependência de diesel importado", valor_str, "", foot)
         else:
             agro_kpi_card("Dependência de diesel importado", "—", "🛢️", "Sem dados na aba diesel_import_share.")
 
@@ -451,7 +453,7 @@ def page_overview() -> None:
         if not import_variation_derivados.empty:
             media_imp = import_variation_derivados["variacao_import_2024_vs_2023_percent"].mean()
             valor_str = format_percent(media_imp, decimals=1)
-            icon = "📉" if media_imp < 0 else "📈"
+            icon = "" if media_imp < 0 else ""
             agro_kpi_card(
                 "Importações de derivados (24/23)",
                 valor_str,
@@ -459,7 +461,7 @@ def page_overview() -> None:
                 "Média das variações percentuais de importações entre 2023 e 2024.",
             )
         else:
-            agro_kpi_card("Importações de derivados (24/23)", "—", "📊", "Sem dados em import_variation_derivados.")
+            agro_kpi_card("Importações de derivados (24/23)", "—", "", "Sem dados em import_variation_derivados.")
 
     # KPI 3 — produção brasileira de ferro (último ano)
     with col3:
@@ -472,11 +474,11 @@ def page_overview() -> None:
             agro_kpi_card(
                 f"Produção brasileira de ferro ({ano})",
                 valor_str,
-                "⛏️",
+                "",
                 "Produção total de minério de ferro (milhões de toneladas).",
             )
         else:
-            agro_kpi_card("Produção brasileira de ferro", "—", "⛏️", "Sem dados em ferro_br_production.")
+            agro_kpi_card("Produção brasileira de ferro", "—", "", "Sem dados em ferro_br_production.")
 
     # KPI 4 — peso do ferro na CFEM
     with col4:
@@ -488,16 +490,16 @@ def page_overview() -> None:
             agro_kpi_card(
                 "Participação do ferro na CFEM",
                 valor_str,
-                "💰",
+                "",
                 f"Participação do ferro na CFEM total do setor mineral ({ano}).",
             )
         else:
-            agro_kpi_card("Participação do ferro na CFEM", "—", "💰", "Sem coluna de participação na aba ferro_CFEM.")
+            agro_kpi_card("Participação do ferro na CFEM", "—", "", "Sem coluna de participação na aba ferro_CFEM.")
 
     st.markdown('<hr class="agro-divider">', unsafe_allow_html=True)
 
     # Produção x reservas no mundo
-    agro_section_title("Onde o Brasil entra no mapa global do ferro", emoji="🌍", badge="PRODUÇÃO & RESERVAS")
+    agro_section_title("Onde o Brasil entra no mapa global do ferro", badge="PRODUÇÃO & RESERVAS")
 
     col_a, col_b = st.columns(2)
 
@@ -552,7 +554,7 @@ def page_overview() -> None:
     st.markdown('<hr class="agro-divider">', unsafe_allow_html=True)
 
     # Exportações x importações Brasil
-    agro_section_title("Fluxo de comércio exterior de ferro do Brasil", emoji="🚢", badge="EXPORTAÇÃO & IMPORTAÇÃO")
+    agro_section_title("Fluxo de comércio exterior de ferro do Brasil", badge="EXPORTAÇÃO & IMPORTAÇÃO")
 
     col_c, col_d = st.columns(2)
 
@@ -625,7 +627,7 @@ def page_overview() -> None:
 
 
 def page_diesel_derivados() -> None:
-    agro_section_title("Diesel importado e derivados", emoji="🛢️", badge="ENERGIA & LOGÍSTICA")
+    agro_section_title("Diesel importado e derivados", badge="ENERGIA & LOGÍSTICA")
 
     col1, col2 = st.columns(2)
 
@@ -686,7 +688,7 @@ def page_diesel_derivados() -> None:
 
     st.markdown('<hr class="agro-divider">', unsafe_allow_html=True)
 
-    agro_section_title("Produção interna de derivados", emoji="🏭", badge="REFINO NO BRASIL")
+    agro_section_title("Produção interna de derivados", badge="REFINO NO BRASIL")
 
     if production_variation_derivados.empty:
         st.info("Não há dados na aba production_variation_derivados.")
@@ -714,7 +716,7 @@ def page_diesel_derivados() -> None:
 
 
 def page_ferro_mundo() -> None:
-    agro_section_title("Minério de ferro no mundo", emoji="🌍", badge="PRODUÇÃO & RESERVAS GLOBAIS")
+    agro_section_title("Minério de ferro no mundo", badge="PRODUÇÃO & RESERVAS GLOBAIS")
 
     col1, col2 = st.columns(2)
 
@@ -760,7 +762,7 @@ def page_ferro_mundo() -> None:
 
     st.markdown('<hr class="agro-divider">', unsafe_allow_html=True)
 
-    agro_section_title("Participação percentual", emoji="📊", badge="SHARE GLOBAL")
+    agro_section_title("Participação percentual",badge="SHARE GLOBAL")
 
     col3, col4 = st.columns(2)
 
@@ -809,7 +811,7 @@ def page_ferro_mundo() -> None:
 
 
 def page_ferro_brasil() -> None:
-    agro_section_title("Brasil minerador", emoji="⛏️", badge="PRODUÇÃO & CORRENTE DE COMÉRCIO")
+    agro_section_title("Brasil minerador", badge="PRODUÇÃO & CORRENTE DE COMÉRCIO")
 
     col1, col2 = st.columns(2)
 
@@ -845,7 +847,7 @@ def page_ferro_brasil() -> None:
 
     st.markdown('<hr class="agro-divider">', unsafe_allow_html=True)
 
-    agro_section_title("Resumo da corrente de comércio", emoji="🚢", badge="SALDO & ESTRUTURA")
+    agro_section_title("Resumo da corrente de comércio",badge="SALDO & ESTRUTURA")
 
     if ferro_br_trade_summary.empty:
         st.info("Não há dados em ferro_br_trade_summary.")
@@ -861,7 +863,7 @@ def page_ferro_brasil() -> None:
 
     st.markdown('<hr class="agro-divider">', unsafe_allow_html=True)
 
-    agro_section_title("Destinos e origens do ferro brasileiro", emoji="🌎", badge="PARA ONDE VAI / DE ONDE VEM")
+    agro_section_title("Destinos e origens do ferro brasileiro", badge="PARA ONDE VAI / DE ONDE VEM")
 
     col3, col4 = st.columns(2)
 
@@ -924,7 +926,7 @@ def page_ferro_brasil() -> None:
 
 
 def page_cadeia_produtos() -> None:
-    agro_section_title("Produtos de ferro — IEM & ITM", emoji="🏗️", badge="CADEIA DE VALOR")
+    agro_section_title("Produtos de ferro — IEM & ITM",  badge="CADEIA DE VALOR")
 
     tab1, tab2 = st.tabs(["IEM — Insumos da Economia Mundial", "ITM — Insumos da Transição Mineral"])
 
@@ -940,7 +942,7 @@ def page_cadeia_produtos() -> None:
             df_ano = ferro_IEM_products[ferro_IEM_products["ano"] == ano_sel].copy()
             top_n = st.slider(
                 "Quantos produtos IEM exibir?",
-                min_value=5,
+                min_value=4,
                 max_value=min(15, len(df_ano)),
                 value=min(10, len(df_ano)),
                 step=1,
@@ -1009,7 +1011,7 @@ def page_cadeia_produtos() -> None:
 
 
 def page_precos_cfem() -> None:
-    agro_section_title("Preços FOB e CFEM", emoji="💰", badge="VALOR & ARRECADAÇÃO")
+    agro_section_title("Preços FOB e CFEM",  badge="VALOR & ARRECADAÇÃO")
 
     col1, col2 = st.columns(2)
 
@@ -1098,7 +1100,7 @@ def page_precos_cfem() -> None:
 
 
 def page_dados_brutos() -> None:
-    agro_section_title("Dados brutos da planilha", emoji="📑", badge="VISÃO DETALHADA")
+    agro_section_title("Dados brutos da planilha",  badge="VISÃO DETALHADA")
 
     st.markdown(
         "<p class='agro-tip'>Aqui dá para inspecionar diretamente cada aba da planilha "
@@ -1177,8 +1179,7 @@ elif pagina == "Ferro — Mundo":
     page_ferro_mundo()
 elif pagina == "Ferro — Brasil":
     page_ferro_brasil()
-elif pagina == "Cadeia de produtos (IEM / ITM)":
-    page_cadeia_produtos()
+
 elif pagina == "Preços & CFEM":
     page_precos_cfem()
 elif pagina == "Dados brutos da planilha":
